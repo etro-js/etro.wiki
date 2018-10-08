@@ -37,3 +37,6 @@ video.onloadeddata = () => {
     .play();
 };
 ``` 
+
+## Full Source
+The full source code is [here](https://github.com/clabe45/movie.js/blob/master/examples/hello-world2.html).
