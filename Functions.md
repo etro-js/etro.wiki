@@ -1,5 +1,5 @@
 ## Overview
-Functions are a powerful feature that allows a callback function to determine the value of a property at a given frame. This means that properties can be as dynamic as defined by the user.
+Functions are a powerful feature that allows a callback function to determine the value of a property at a given frame. This means that properties can be as dynamic as the user defines them to be.
 
 ## Basic Examples
 ```javascript
