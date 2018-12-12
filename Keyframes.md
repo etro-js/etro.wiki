@@ -1,7 +1,7 @@
 ## Overview
-Keyframes is a powerful feature to assign multiple values to a property over time. Those values can then be interpolated using any method.
+Keyframes are a powerful feature that allows for a property to have multiple values over time. Those values can then be interpolated using any method.
 
-## Basic Example
+## Basic Examples
 ```javascript
 // Properties with keyframes are objects, with each key being an instant on the timeline (in seconds):
 options.x = {0: 400, 4: 200};  // at 0s x will be 400, and at 4s x will be 200
