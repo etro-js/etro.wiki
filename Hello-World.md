@@ -36,7 +36,7 @@ video.onloadeddata = () => {
     .addLayer(new mv.VideoLayer(0, video))
     .play();
 };
-``` 
+```
 
 ## Full Source
-The full source code is [here](https://github.com/clabe45/movie.js/blob/master/examples/hello-world2.html).
+The full source code for this tutorial can be found [here](https://github.com/clabe45/movie.js/blob/master/examples/hello-world2.html).
