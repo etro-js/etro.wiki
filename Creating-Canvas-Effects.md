@@ -1,5 +1,5 @@
 ## Introduction
-Movie.js comes with a set of predefined visual effects (or just *effects*), but you can also define your own. You'll soon see that the predefined effects aren't special, and they're really no difference between them and custom effects.
+Vidar.js comes with a set of predefined visual effects (or just *effects*), but you can also define your own. You'll soon see that the predefined effects aren't special, and they're really no difference between them and custom effects.
 
 ## Hello Effect
 ```js
@@ -18,7 +18,7 @@ layer.effects.push(new HelloEffect());    // or layer.addEffect(new HelloEffect(
 ```
 
 Now let's walk through what this code is doing. On the first line, we declare the class `HelloEffect` to extend `mv.effect.Base`, which is an abstract base class for all visual effects.
-The `apply` method is called every frame by the movie in to "use" an effect on a layer. The `target` argument is any Movie.js component with a canvas. For now, that's either a [[visual layer|Layer#Visual]] or the [[movie|Movie]] as a whole. `target.canvas` is the canvas and `target.cctx` is the **c**anvas **c**on**t**ext. Since all this effect does is rendering a red rectangle over the layer, we call the `fillRect` method on `target.cctx`.
+The `apply` method is called every frame by the movie in to "use" an effect on a layer. The `target` argument is any Vidar.js component with a canvas. For now, that's either a [[visual layer|Layer#Visual]] or the [[movie|Movie]] as a whole. `target.canvas` is the canvas and `target.cctx` is the **c**anvas **c**on**t**ext. Since all this effect does is rendering a red rectangle over the layer, we call the `fillRect` method on `target.cctx`.
 
 ## A More Complex Example
 Here's a simplified implementation of the built-in `EllipticalMask` effect:
@@ -64,4 +64,4 @@ export class EllipticalMask extends Base {
 This effect clears the canvas outside of a given ellipse. In the constructor, we set some per-instance properties and create a temporary canvas (which we'll use in a moment). In `apply`, we save the canvas to the temporary context, then clear the entire canvas, then clip the canvas to an ellipse, and finally draw the temporary canvas onto the context.
 
 ## Conclusion
-Visual effects can be easily created and used on a layer or movie. As you can see, there are very few limits to altering the way Movie.js components are rendered to the screen.
+Visual effects can be easily created and used on a layer or movie. As you can see, there are very few limits to altering the way Vidar.js components are rendered to the screen.

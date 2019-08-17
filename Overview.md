@@ -14,7 +14,7 @@ Every layer has a list of image effects, which can alter the way the layer is re
 
 ## Effects
 ### Image Effects
-Visual effects (or just *effects*), can take a layer's image data at a current frame and manipulate it in any way. Examples of Movie.js's built in effects are Gaussian blur, channels, chroma key and transform. Of course, like layers, you can create your own effects too.
+Visual effects (or just *effects*), can take a layer's image data at a current frame and manipulate it in any way. Examples of Vidar.js's built in effects are Gaussian blur, channels, chroma key and transform. Of course, like layers, you can create your own effects too.
 
 Since a layer can have multiple effects, the order of which matters. Every effect only has access to its place in the effect pipeline. That is, each effect only receives the output of the previous effect and passes the result on to the next one.
 
@@ -22,10 +22,10 @@ Since a layer can have multiple effects, the order of which matters. Every effec
 *Not yet implemented.*
 
 ## Note about Image vs. Audio
-Pretty much every component in Movie.js can have an image aspect and an audio aspect. Image rendering is performed each frame, while audio rendering is only turned on and off at certain points in the timeline. Since JavaScript handles the heavy lifting with audio, (currently) the image aspect is more involved. 
+Pretty much every component in Vidar.js can have an image aspect and an audio aspect. Image rendering is performed each frame, while audio rendering is only turned on and off at certain points in the timeline. Since JavaScript handles the heavy lifting with audio, (currently) the image aspect is more involved. 
 
 ## The Canvas Render Pipeline
-Here is the order of drawing in Movie.js:
+Here is the order of drawing in Vidar.js:
 
 1. Movie background and border (if present)
 2. Movie layers

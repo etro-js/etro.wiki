@@ -1,11 +1,11 @@
 ## Introduction
-This tutorial will cover the basics of using Movie.js. We will import a video into a new movie and play it.
+This tutorial will cover the basics of using Vidar.js. We will import a video into a new movie and play it.
 
-## Including Movie.js
+## Including Vidar.js
 ```html
- <script src="path/to/movie.js"></script>
+ <script src="path/to/vidar.js"></script>
 ```
-This will declare a global variable `mv`, from which we can access all of Movie.js's components.
+This will declare a global variable `mv`, from which we can access all of Vidar.js's components.
 
 ## The Video and Canvas
 ```js
@@ -39,4 +39,4 @@ video.onloadeddata = () => {
 ```
 
 ## Full Source
-The full source code for this tutorial can be found [here](https://github.com/clabe45/movie.js/blob/master/examples/hello-world2.html).
+The full source code for this tutorial can be found [here](https://github.com/clabe45/vidar.js/blob/master/examples/hello-world2.html).
