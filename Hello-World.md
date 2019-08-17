@@ -30,10 +30,10 @@ window.addEventListener('load', () => {
 ```js
 video.onloadeddata = () => {
   ...
-  const movie = new mv.Movie(canvas); // render to |canvas|
+  const movie = new vd.Movie(canvas); // render to |canvas|
   movie
     // add a video layer at 0s in the timeline
-    .addLayer(new mv.VideoLayer(0, video))
+    .addLayer(new vd.VideoLayer(0, video))
     .play();
 };
 ```

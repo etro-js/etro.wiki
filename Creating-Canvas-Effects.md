@@ -4,7 +4,7 @@ Vidar.js comes with a set of predefined visual effects (or just *effects*), but 
 ## Hello Effect
 ```js
 /** Draws  a red rectangle filling the entire layer */
-class HelloEffect extends mv.effect.Base {
+class HelloEffect extends vd.effect.Base {
     apply(target) {
         target.cctx.fillStyle = 'red';
         target.cctx.fillRect(0, 0, target.canvas.width, target.canvas.height);
@@ -17,7 +17,7 @@ You can then add this to a layer or movie like any other effect:
 layer.effects.push(new HelloEffect());    // or layer.addEffect(new HelloEffect());
 ```
 
-Now let's walk through what this code is doing. On the first line, we declare the class `HelloEffect` to extend `mv.effect.Base`, which is an abstract base class for all visual effects.
+Now let's walk through what this code is doing. On the first line, we declare the class `HelloEffect` to extend `vd.effect.Base`, which is an abstract base class for all visual effects.
 The `apply` method is called every frame by the movie in to "use" an effect on a layer. The `target` argument is any Vidar.js component with a canvas. For now, that's either a [[visual layer|Layer#Visual]] or the [[movie|Movie]] as a whole. `target.canvas` is the canvas and `target.cctx` is the **c**anvas **c**on**t**ext. Since all this effect does is rendering a red rectangle over the layer, we call the `fillRect` method on `target.cctx`.
 
 ## A More Complex Example
