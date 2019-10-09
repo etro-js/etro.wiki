@@ -1,7 +1,9 @@
 ## Overview
+
 Keyframes are a powerful feature that allows for a property to have multiple values over time. Those values can then be interpolated using any method.
 
 ## Basic Examples
+
 ```javascript
 // Properties with keyframes are objects, with each key being an instant on the timeline (in seconds):
 options.x = {0: 400, 4: 200};  // at 0s x will be 400, and at 4s x will be 200
@@ -16,6 +18,7 @@ let layer = new vd.layer.Base(0, 4, {
 ```
 
 ## Supported Types
+
 | Type | How it's interpolated |
 | --- | --- |
 | `number` | Smooth interpolation |
@@ -31,6 +34,7 @@ let layer = new vd.layer.Base(0, 4, {
 ```
 
 ## Numeric Interpolation
+
 By default, numbers are interpolated linearly, but you can change that by setting the `interpolate` property of a keyframe set, like this:
 
 ```javascript
@@ -46,4 +50,5 @@ Here, `y1` is the first value, `y2` is the second value, `t` is the progress (be
 Vidar.js comes with a couple built-in interpolation methods: `vd.linearInterp` and `vd.cosineInterp`.
 
 ## Conclusion
+
 Keyframes are a powerful feature that allow for dynamic properties.
