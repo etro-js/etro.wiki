@@ -25,7 +25,7 @@ let layer = new vd.layer.Base(0, 4, {
 | `object` | Each property is interpolated separately |
 | all other types | Flat interpolation |
 
-To interpolate *colors* and *fonts*, they must be passed as `Color` or `Font` instances, respectively. Vidar.js comes with built-in `vd.parseColor` and `vd.parseFont` that take strings as input and return respective instances. *The reason that `Color` and `Font` must be used is that they implement `toString()`, so when instances are assigned to a canvas context style, they are passed in a valid format.* Here's an example:
+To interpolate *colors* and *fonts*, they must be passed as `Color` or `Font` instances, respectively. Vidar comes with built-in `vd.parseColor` and `vd.parseFont` that take strings as input and return respective instances. *The reason that `Color` and `Font` must be used is that they implement `toString()`, so when instances are assigned to a canvas context style, they are passed in a valid format.* Here's an example:
 
 ```javascript
 let layer = new vd.layer.Base(0, 4, {
@@ -47,7 +47,7 @@ By default, numbers are interpolated linearly, but you can change that by settin
 
 Here, `y1` is the first value, `y2` is the second value, `t` is the progress (between `0` and `1`), and `objectKeys` is an array of keys to interpolate if the values are objects.
 
-Vidar.js comes with a couple built-in interpolation methods: `vd.linearInterp` and `vd.cosineInterp`.
+Vidar comes with a couple built-in interpolation methods: `vd.linearInterp` and `vd.cosineInterp`.
 
 ## Conclusion
 
