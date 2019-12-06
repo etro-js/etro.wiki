@@ -2,11 +2,11 @@
 
 Vidar comes with a set of predefined visual effects (or just *effects*), but you can also define your own. You'll soon see that the predefined effects aren't special, and they're really no difference between them and custom effects.
 
-## Hello Effect
+## Hello World
 
 ```js
 /** Draws  a red rectangle filling the entire layer */
-class HelloEffect extends vd.effect.Base {
+class HelloWorld extends vd.effect.Base {
     apply(target) {
         target.cctx.fillStyle = 'red';
         target.cctx.fillRect(0, 0, target.canvas.width, target.canvas.height);
@@ -16,11 +16,11 @@ class HelloEffect extends vd.effect.Base {
 
 You can then add this to a layer or movie like any other effect:
 ```js
-layer.effects.push(new HelloEffect());    // or layer.addEffect(new HelloEffect());
+layer.effects.push(new HelloWorld());    // or layer.addEffect(new HelloWorld());
 ```
 
-Now let's walk through what this code is doing. On the first line, we declare the class `HelloEffect` to extend `vd.effect.Base`, which is an abstract base class for all visual effects.
-The `apply` method is called every frame by the movie in to "use" an effect on a layer. The `target` argument is any Vidar component with a canvas. For now, that's either a [[visual layer|Layer#Visual]] or the [[movie|Movie]] as a whole. `target.canvas` is the canvas and `target.cctx` is the **c**anvas **c**on**t**ext. Since all this effect does is rendering a red rectangle over the layer, we call the `fillRect` method on `target.cctx`.
+Now let's walk through what this code is doing. On the first line, we declare the class `HelloWorld` to extend `vd.effect.Base`, which is an abstract base class for all visual effects.
+The `apply` method is called every frame by the movie in to "use" an effect on a layer. The `target` argument is any Vidar component with a canvas. For now, that's either a [[visual layer|Layer#Visual]] or the [[movie|Movie]] as a whole. `target.canvas` is the canvas and `target.cctx` is the canvas context.
 
 ## A More Complex Example
 
@@ -65,7 +65,3 @@ export class EllipticalMask extends Base {
 ![Before effect](images/Creating-Canvas-Effects.0.jpg) &rarr; ![After effect](images/Creating-Canvas-Effects.1.png)
 
 This effect clears the canvas outside of a given ellipse. In the constructor, we set some per-instance properties and create a temporary canvas (which we'll use in a moment). In `apply`, we save the canvas to the temporary context, then clear the entire canvas, then clip the canvas to an ellipse, and finally draw the temporary canvas onto the context.
-
-## Conclusion
-
-Visual effects can be easily created and used on a layer or movie. As you can see, there are very few limits to altering the way Vidar components are rendered to the screen.
