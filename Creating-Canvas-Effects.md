@@ -19,8 +19,7 @@ You can then add this to a layer or movie like any other effect:
 layer.effects.push(new HelloWorld());    // or layer.addEffect(new HelloWorld());
 ```
 
-Now let's walk through what this code is doing. On the first line, we declare the class `HelloWorld` to extend `vd.effect.Base`, which is an abstract base class for all visual effects.
-The `apply` method is called every frame by the movie in to "use" an effect on a layer. The `target` argument is any Vidar component with a canvas. For now, that's either a [[visual layer|Layer#Visual]] or the [[movie|Movie]] as a whole. `target.canvas` is the canvas and `target.cctx` is the canvas context.
+Ok, the `vd.effect.Base` is an abstract base class for all visual effects. The `apply` method is called every frame by the movie in to "use" an effect on a layer. The `target` argument is any Vidar component with a canvas. For now, that's either a [[visual layer|Layer#Visual]] or the [[movie|Movie]] as a whole. `target.canvas` is the canvas and `target.cctx` is the canvas context.
 
 ## A More Complex Example
 
