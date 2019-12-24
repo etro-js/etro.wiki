@@ -10,5 +10,5 @@ Since Vidar is api-driven, the possibilities of what you can make with it are ju
 
 **Getting Started with Vidar:**
 
-- [[Overview|Overview]].
-- [[Hello World|Hello World]].
+- [[Overview|Overview]]
+- [[Hello World|Hello World]]
