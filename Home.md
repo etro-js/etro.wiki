@@ -1,14 +1,11 @@
-> Vidar is a completely in-browser framework for manipulating media and other content to form a video
+> Vidar is an API for creating complex videos
 
-Since Vidar is api-driven, the possibilities of what you can make with it are just about limitless. Here are some things you can do with it:
+## Overview
 
-- Make a slideshow
-- Layer videos and audio
-- Apply a custom effect to a video or stream
-- Use machine learning to process a video
-- Build a graphical video editor off the shoulders of an existing framework
+The movie represents the entire video being created. It is composed of a timeline and multiple layers. A layer is a piece of content with video and/or audio output. Each layer has a start and (typically) an end on the movie's timeline. Lastly, effects modify existing content (both movies and layers).
 
-**Getting Started with Vidar:**
+Currently, Vidar only recognizes visual effects, but audio can be manipulated using the [web audio API].
 
-- [[Overview|Overview]]
-- [[Hello World|Hello World]]
+Ready to give it a try? Read our [[getting started guide|Getting Started]].
+
+[web audio API]: https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API
