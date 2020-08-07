@@ -32,6 +32,7 @@ window.addEventListener('load', () => {
     ...
   };
 })
+```
 
 ## The Movie
 
