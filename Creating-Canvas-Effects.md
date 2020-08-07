@@ -1,66 +1,76 @@
-## Introduction
-
-Vidar comes with a set of predefined visual effects (or just *effects*), but you can also define your own. You'll soon see that the predefined effects aren't special, and they're really no difference between them and custom effects.
+Vidar comes with a set of predefined effects, but you can also create your own.
 
 ## Hello World
 
 ```js
 /** Draws  a red rectangle filling the entire layer */
 class HelloWorld extends vd.effect.Base {
-    apply(target) {
-        target.cctx.fillStyle = 'red';
-        target.cctx.fillRect(0, 0, target.canvas.width, target.canvas.height);
-    }
+  apply(target) {
+    // `target` is the layer or movie that the effect is being applied to.
+    // Each layer and movie has a canvas `canvas` and a canvas context, `cctx`.
+    target.cctx.fillStyle = 'red';
+    target.cctx.fillRect(0, 0, target.canvas.width, target.canvas.height);
+  }
 }
 ```
 
-You can then add this to a layer or movie like any other effect:
+Then add this to a layer or movie:
 ```js
-layer.effects.push(new HelloWorld());    // or layer.addEffect(new HelloWorld());
+layer.addEffect(new HelloWorld());
 ```
 
-Ok, the `vd.effect.Base` is an abstract base class for all visual effects. The `apply` method is called every frame by the movie in to "use" an effect on a layer. The `target` argument is any Vidar component with a canvas. For now, that's either a [[visual layer|Layer#Visual]] or the [[movie|Movie]] as a whole. `target.canvas` is the canvas and `target.cctx` is the canvas context.
+The `vd.effect.Base` is the base class for all visual effects. The `apply` method is called every frame by the movie to use the effect. `target` is the layer or movie to which the effect belongs.
 
-## A More Complex Example
+## Shaders
 
-Here's a simplified implementation of the built-in `EllipticalMask` effect:
+You can also write GLSL effects:
+
 ```js
-/** Preserves an ellipse of the layer and clears the rest */
-export class EllipticalMask extends Base {
-    constructor(x, y, radiusX, radiusY) {
-        super();
-        this.x = x;
-        this.y = y;
-        this.radiusX = radiusX;
-        this.radiusY = radiusY;
-        // for saving image data before clearing
-        this._tmpCanvas = document.createElement("canvas");
-        this._tmpCtx = this._tmpCanvas.getContext("2d");
-    }
+class SwapChannels extends vd.effect.Shader {
+  constructor() {
+    super(`
+      precision mediump float;
 
-    apply(target) {
-        const ctx = target.cctx, canvas = target.canvas;
-        this._tmpCanvas.width = target.canvas.width;
-        this._tmpCanvas.height = target.canvas.height;
-        this._tmpCtx.drawImage(canvas, 0, 0);
+      // the original image
+      uniform sampler2D u_Source;
+      // the texture coord
+      varying highp vec2 v_TextureCoord;
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.save();
-        // create elliptical path and clip
-        ctx.beginPath();
-        ctx.ellipse(
-            this.x, this.y, this.radiusX, this.radiusY,
-            this.rotation, this.startAngle, this.endAngle, this.anticlockwise
-        );
-        ctx.closePath();
-        ctx.clip();
-        // render image with clipping state
-        ctx.drawImage(this._tmpCanvas, 0, 0);
-        ctx.restore();
-    }
+      void main() {
+        vec4 source = texture2D(u_Source, v_TextureCoord);
+        gl_FragColor = source.bgra;
+      }
+    `);
+  }
 }
 ```
+
+If you need to pass arguments to your shader, register them in the constructor and then set them as properties of the effect. If you register a property `foo`, you can access it in the shader as a uniform `u_Foo`.
+
+Here is the built-in brightness effect:
+
+```js
+class Brightness extends vd.effect.Shader {
+  constructor (brightness = 0.0) {
+    super(`
+      precision mediump float;
+
+      uniform sampler2D u_Source;
+      uniform float u_Brightness;
+
+      varying highp vec2 v_TextureCoord;
+
+      void main() {
+          vec4 color = texture2D(u_Source, v_TextureCoord);
+          vec3 rgb = clamp(color.rgb + u_Brightness / 255.0, 0.0, 1.0);
+          gl_FragColor = vec4(rgb, color.a);
+      }
+    `, {
+      // value: type
+      brightness: '1f' // single float
+    });
+    this.brightness = brightness;
+  }
+}
 
 ![Before effect](images/Creating-Canvas-Effects.0.jpg) &rarr; ![After effect](images/Creating-Canvas-Effects.1.png)
-
-This effect clears the canvas outside of a given ellipse. In the constructor, we set some per-instance properties and create a temporary canvas (which we'll use in a moment). In `apply`, we save the canvas to the temporary context, then clear the entire canvas, then clip the canvas to an ellipse, and finally draw the temporary canvas onto the context.
