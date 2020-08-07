@@ -34,7 +34,7 @@ window.addEventListener('load', () => {
 })
 ```
 
-## The Movie
+## Movie
 
 ```js
 video.onloadeddata = () => {
@@ -46,4 +46,4 @@ video.onloadeddata = () => {
 };
 ```
 
-The full source code can be found [here](https://github.com/clabe45/vidar/blob/master/examples/hello-world2.html).
+The full source code can be found [here](https://github.com/clabe45/vidar/blob/master/examples/introduction/hello-world2.html).
